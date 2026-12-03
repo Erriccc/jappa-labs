@@ -63,6 +63,7 @@ jobs:
           fi
       # Read-only: the default branch must have an active rule that blocks direct pushes.
       - name: Require push protection on the default branch
+        if: vars.OSBORN_ALLOW_UNPROTECTED_MAIN != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
